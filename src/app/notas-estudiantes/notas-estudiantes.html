@@ -1,0 +1,19 @@
+<h2>Registro de Estudiantes</h2>
+
+<form (ngSubmit)="registrar()">
+  <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre" required>
+  <input type="number" [(ngModel)]="n1" name="n1" placeholder="Nota 1" required>
+  <input type="number" [(ngModel)]="n2" name="n2" placeholder="Nota 2" required>
+  <input type="number" [(ngModel)]="n3" name="n3" placeholder="Nota 3" required>
+  <button type="submit">{{ editIndex !== null ? 'Actualizar' : 'Registrar' }}</button>
+</form>
+
+<hr>
+
+<ul>
+  <li *ngFor="let e of estudiantes; let i = index">
+    {{ e.nombre }} - Promedio: {{ e.promedio.toFixed(2) }} ({{ e.estado }})
+    <button (click)="editar(i)">editar</button>
+    <button (click)="eliminar(i)">eliminar</button>
+  </li>
+</ul>

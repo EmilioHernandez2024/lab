@@ -1,0 +1,39 @@
+<div class="container my-5">
+  <div class="row">
+    <div class="col-12">
+      <h1 class="text-primary">{{titulo}}</h1>
+      <hr>
+    </div>
+  </div>
+
+
+<form (ngSubmit)="registrar()">
+   <div class="col-12 mt-4">
+  <input class="form-control" type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre del producto" required>
+</div>
+    <div class="col-12 mt-4">
+  <input class="form-control" type="number" [(ngModel)]="precioBase" name="precioBase" placeholder="Precio base" required>
+</div>
+    <div class="col-12 mt-4">
+  <select [(ngModel)]="categoria" name="categoria" required>
+    <option value="">Seleccione categoría</option>
+    <option>Electrónica</option>
+    <option>Alimentos</option>
+    <option>Libros</option>
+  </select>
+  </div>
+    <div class="col-12 mt-4">
+  <button type="submit">{{ editIndex !== null ? 'Actualizar' : 'Registrar' }}</button></div>
+</form>
+
+<hr>
+
+<ul>
+  <li *ngFor="let p of productos; let i = index">
+    {{ p.nombre }} ({{ p.categoria }}) - ${{ p.total.toFixed(2) }}
+    
+    <button style="margin-left: 8px;" class="btn btn-sm btn-warning" (click)="editar(i)">Editar</button>
+    
+    <button style="margin-left: 8px;" class="btn btn-sm btn-danger ms-2" (click)="eliminar(i)">Eliminar</button>
+  </li>
+</ul>

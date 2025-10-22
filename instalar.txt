@@ -1,0 +1,47 @@
+Instalar Bootstrap 4.6 en tu proyecto de Angular 20 (o cualquier versión reciente de Angular) se realiza principalmente a través del gestor de paquetes npm y configurando el archivo angular.json.
+
+Dado que Bootstrap 4.6 es una versión más antigua, es importante especificarla durante la instalación. Además, para que los componentes interactivos de Bootstrap 4.6 funcionen, necesitarás instalar sus dependencias: jQuery y Popper.js.
+
+1. Instalación de Bootstrap 4.6 y Dependencias
+Abre la terminal en la raíz de tu proyecto Angular y ejecuta los siguientes comandos para instalar Bootstrap 4.6, jQuery y Popper.js:
+
+Instalar Bootstrap 4.6:
+
+Bash
+
+npm install bootstrap@4.6.2
+
+
+Se recomienda usar 4.6.2 que es la última versión de la rama 4.6.
+
+Instalar jQuery y Popper.js:
+
+Bash
+
+npm install jquery@3.6.0 popper.js@1.16.1
+
+Estas son versiones compatibles. Los componentes interactivos de Bootstrap 4.6 (como modales, tooltips, etc.) dependen de ellas.
+
+2. Configuración en angular.json
+Ahora debes decirle a Angular dónde encontrar los archivos CSS y JavaScript de Bootstrap. Abre el archivo angular.json y busca las secciones styles y scripts dentro de las opciones de build de tu proyecto.
+
+A. Agregar CSS (Estilos)
+Agrega la ruta al archivo CSS de Bootstrap en el array styles:
+
+JSON
+
+"styles": [
+  "node_modules/bootstrap/dist/css/bootstrap.min.css",
+  "src/styles.css" 
+  // O "src/styles.scss" si usas Sass
+],
+B. Agregar JS (Scripts)
+Agrega las rutas a los archivos JavaScript de jQuery, Popper.js y Bootstrap en el array scripts en el orden correcto de dependencia:
+
+JSON
+
+"scripts": [
+  "node_modules/jquery/dist/jquery.slim.min.js",
+  "node_modules/popper.js/dist/umd/popper.min.js",
+  "node_modules/bootstrap/dist/js/bootstrap.min.js"
+]
